@@ -29,3 +29,33 @@ export const registerUser = async (req, res) => {
     await user.save();
     res.send({ message: "User registered successfully" });
 };
+
+// login
+export const loginUser = async (req,res)=>{
+     try{
+        console.log(req.body.email)
+            const dbdata= await User.findOne({email:req.body.email})
+            console.log("login data",dbdata);
+            if(!dbdata){
+                res.status(404).json("no account found");
+                return;
+            }
+            const hashpass=dbdata.password;
+            const check= await bcrypt.compare(req.body.password,hashpass);
+            console.log("pass check",check);
+            if(check==false){
+                res.json('invalid password')
+                return;
+            }
+            
+            const token =jwt.sign({
+                 data:{name:dbdata.name,id:dbdata._id,email:dbdata.email,role:dbdata.role}}
+                 ,process.env.jwtSecretkey)
+
+            res.cookie('usertoken',token)
+             return res.status(200).json({ message: "Login successful" });
+        }
+        catch(e){
+            console.log(e);
+        }
+}
