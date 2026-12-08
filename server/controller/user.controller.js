@@ -1,6 +1,7 @@
 import User from "../schema/NewUser.js";
 import bcrypt from 'bcrypt';
 import env from 'dotenv'
+import jwt from 'jsonwebtoken';
 
 env.config();
 // Register New
