@@ -60,3 +60,30 @@ export const loginUser = async (req,res)=>{
             console.log(e);
         }
 }
+
+// Check Auth
+export const CheckAuth = async (req, res) => {
+  try {
+    const userId = req.user?.data?.id || req.user?.id || req.user?._id;
+    if (!userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const dbUser = await User.findById(userId).select("-password");
+    if (!dbUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.json({
+      id: dbUser._id,
+      name: dbUser.name,
+      email: dbUser.email,
+      phone: dbUser.phone || "",
+      address: dbUser.address || null,
+      role: dbUser.role,
+    });
+  } catch (error) {
+    console.error("CheckAuth error:", error);
+    return res.status(500).json({ message: "Auth check failed" });
+  }
+};
