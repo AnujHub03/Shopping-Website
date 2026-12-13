@@ -87,3 +87,15 @@ export const CheckAuth = async (req, res) => {
     return res.status(500).json({ message: "Auth check failed" });
   }
 };
+
+// Get User Data
+export const userdata= async (req,res)=>{
+    try{
+        const dbdata= await User.find();
+        res.send(dbdata);
+        console.log(dbdata)
+    }
+    catch(e){
+        console.log(e);
+    }
+}
