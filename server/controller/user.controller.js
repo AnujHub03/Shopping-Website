@@ -99,3 +99,20 @@ export const userdata= async (req,res)=>{
         console.log(e);
     }
 }
+
+// Logout User
+export const logoutUser = async (req, res) => {
+    try {
+        // Clear the JWT token cookie with matching configuration options
+        res.clearCookie("usertoken", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: "strict", // Match whatever you used when setting the cookie
+        });
+
+        return res.status(200).json({ message: "Logged out successfully" });
+    } catch (error) {
+        console.error("Logout error:", error);
+        return res.status(500).json({ message: "Server error during logout" });
+    }
+};
