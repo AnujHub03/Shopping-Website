@@ -1,5 +1,5 @@
 import express from "express";
-import { registerUser,loginUser ,CheckAuth , userdata } from "../controllers/user.controller.js";
+import { registerUser,loginUser ,CheckAuth , userdata ,logoutUser } from "../controllers/user.controller.js";
 import checkuser from "../middleware/verifyUser.js";
 
 
@@ -9,5 +9,6 @@ router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.get('/verify',checkuser, CheckAuth);
 router.get('/fetchUser',checkuser,userdata);
+router.post('/logoutUser',logoutUser);
     
 export default router;
