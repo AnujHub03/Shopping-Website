@@ -116,3 +116,14 @@ export const logoutUser = async (req, res) => {
         return res.status(500).json({ message: "Server error during logout" });
     }
 };
+export const registerproduct = async (req, res) => {
+    try {
+        // Clear the JWT token cookie with matching configuration options
+       
+
+        return res.status(200).json({ message: "Logged out successfully" });
+    } catch (error) {
+        console.error("Logout error:", error);
+        return res.status(500).json({ message: "Server error during logout" });
+    }
+};
