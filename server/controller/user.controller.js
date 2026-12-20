@@ -127,3 +127,40 @@ export const registerproduct = async (req, res) => {
         return res.status(500).json({ message: "Server error during logout" });
     }
 };
+export const updateUserAddress = async (req, res) => {
+  try {
+    const userId = req.user?._id || req.user?.id || req.body.userId;
+    if (!userId) {
+      return res.status(401).json({ message: "Unauthorized user." });
+    }
+
+    const { fullName, phone, addressLine1, city, state, pincode } = req.body;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      {
+        $set: {
+          ...(phone !== undefined && { phone: phone.trim() }),
+          address: {
+            fullName: fullName?.trim() ?? "",
+            phone: phone?.trim() ?? "",
+            addressLine1: addressLine1?.trim() ?? "",
+            city: city?.trim() ?? "",
+            state: state?.trim() ?? "",
+            pincode: pincode?.trim() ?? "",
+          },
+        },
+      },
+      { new: true, runValidators: true }
+    ).select("-password");
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: "User not found." });
+    }
+
+    res.json({ message: "Address updated", user: updatedUser });
+  } catch (error) {
+    console.error("updateUserAddress error:", error);
+    res.status(500).json({ message: "Failed to update address." });
+  }
+};
